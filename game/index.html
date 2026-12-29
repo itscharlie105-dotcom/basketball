@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Wild Shot</title>
+<meta name="description" content="兩個人輪流出招投籃，沒投進就變成動物。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Wild Shot"><meta property="og:description" content="兩個人輪流出招投籃，沒投進就變成動物。">
+<meta property="og:url" content="https://itscharlie105-dotcom.github.io/basketball/game/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--ink:#2A1713;--paper:#FFF6E4;--red:#D93A2B}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#F3A25C;color:var(--ink);font:500 16px/1.45 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.ui{position:fixed;inset:0;pointer-events:none;padding:calc(10px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
+.ui button{pointer-events:auto}
+/* 大字：系統字型不夠粗，用同色描邊加粗，再墊一層深色外框 */
+.big{white-space:pre-line;position:relative;z-index:0;-webkit-text-stroke:.055em currentColor}.big::before{content:attr(data-t);position:absolute;inset:0;padding:inherit;z-index:-1;white-space:pre-line;color:var(--ink);-webkit-text-stroke:.24em var(--ink);stroke-linejoin:round}
+/* 比賽中的上方 */
+#hud{display:flex;align-items:flex-start;gap:8px;max-width:620px;margin:0 auto}
+.pl{flex:none;width:78px;text-align:center;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:2px 4px 4px;transition:transform .25s;font-weight:900;font-size:15px}
+.pl.on{background:#FFD23F;transform:translateY(3px) scale(1.06)}
+.pl svg{display:block;width:62px;height:20px;margin:1px auto 0}
+#say{flex:1;text-align:center;color:#fff;font-weight:900;font-size:21px;line-height:1.25;text-shadow:0 2px 0 #2a171399,0 0 14px #2a171366;padding-top:4px}
+#say small{display:block;font-size:15px;font-weight:700;margin-top:2px}
+#quit{position:absolute;left:50%;transform:translateX(-50%)}
+/* 招式大字 */
+#pop{position:absolute !important;left:0;right:0;top:27%;text-align:center;font-weight:900;font-size:clamp(46px,15vw,104px);line-height:1.02;color:#fff;opacity:0;padding:0 10px}
+#pop.go{animation:pop 1.5s cubic-bezier(.2,1.6,.4,1) both}
+#pop.bad{color:#FFE2E8}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-9deg)}18%{opacity:1;transform:scale(1.08) rotate(-4deg)}26%,78%{opacity:1;transform:scale(1) rotate(-4deg)}100%{opacity:0;transform:scale(1.05) translateY(-26px) rotate(-4deg)}}
+/* 下方 */
+#pad{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;max-width:620px;margin:0 auto}
+#pad button{width:58px;height:52px;border-radius:16px;border:3px solid var(--ink);background:var(--paper);padding:0}
+#pad button:active{transform:translateY(2px)}#pad button:disabled{opacity:.35}
+#pad svg{width:26px;height:26px;display:block;margin:auto}
+#tip{flex:1;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;text-align:center;color:#fff;font-weight:700;font-size:15px;line-height:1.35;text-shadow:0 1px 0 #2a1713aa,0 0 10px #2a171388}
+#snd,#exit{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:#2a171366;color:#fff;padding:0}
+#snd{right:14px;top:calc(80px + env(safe-area-inset-top,0px))}#exit{left:14px;top:calc(80px + env(safe-area-inset-top,0px))}
+#snd svg,#exit svg{width:22px;height:22px;display:block;margin:auto}
+/* 選動物 */
+.zoo{margin-top:auto;width:min(100%,560px);border:3px solid var(--ink);border-radius:20px;background:var(--paper);padding:6px}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:1;min-height:44px;border:2.5px solid transparent;border-radius:13px;background:#2a171314;font-weight:900;font-size:17px;padding:2px}
+#zg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+#zg button{border:2.5px solid transparent;border-radius:13px;background:none;padding:0 0 3px;font-weight:700;font-size:13px;line-height:1.2;min-height:64px;white-space:nowrap}
+.tabs button[aria-pressed=true],#zg button[aria-pressed=true]{background:#FFD23F;border-color:var(--ink)}
+#zg canvas{position:static;display:block;width:100%;max-width:74px;height:auto;aspect-ratio:1;margin:0 auto;pointer-events:none}
+/* 開頭與結尾 */
+.sheet{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:inherit}
+.sheet h1{margin:min(6vh,44px) 0 0;font-size:clamp(64px,22vw,124px);line-height:.98;font-weight:900;color:#fff;text-align:center;transform:rotate(-3deg)}
+.sheet p{margin:14px 0 0;font-weight:700;font-size:17px;text-align:center;color:#fff;background:#2a1713b8;border-radius:16px;padding:8px 16px;max-width:19em;text-wrap:balance}
+.pick{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,520px)}
+.pick button,.go2{border:3px solid var(--ink);border-radius:20px;background:var(--paper);font-weight:900;font-size:19px;line-height:1.2;padding:10px 4px 11px;box-shadow:0 5px 0 var(--ink)}
+.pick button:active,.go2:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.pick canvas{position:static;width:84px;height:84px;margin:0 auto 2px;max-width:100%;touch-action:manipulation;pointer-events:none}
+.pick small{display:block;font-weight:700;font-size:13px}
+#roof{margin:14px 0 4px;min-height:44px;background:#2a171380;color:#fff;border:0;border-radius:22px;padding:4px 20px;font-weight:700}
+#zoo .row{margin-top:12px}#end .row{margin-top:auto}
+.row{display:flex;gap:10px;width:min(100%,460px)}.go2{flex:1;min-height:58px}.go2.y{background:#FFD23F}
+#end h1{font-size:clamp(42px,13vw,96px)}
+#turn{display:none}
+@media(max-height:480px){#zg{grid-template-columns:repeat(12,minmax(0,1fr))}.zoo{width:min(100%,800px)}#zg canvas{max-width:52px}#zoo .row{margin-top:6px}#zoo .go2{min-height:44px;padding:4px}#turn{display:inline}#rule{display:none}.sheet h1,.sheet h1::before{white-space:normal}.sheet h1{font-size:40px;line-height:1.15;margin-top:0}.sheet p{margin-top:16px;font-size:15px;max-width:none}.pick{width:420px}.pick canvas{width:48px;height:48px}.pick button{font-size:16px;padding:4px}#roof{margin:8px 0 0}#hud{max-width:none}#say{font-size:18px}#pop{top:16%;font-size:58px}#end h1{font-size:44px}#pad{max-width:none}}
+@media(prefers-reduced-motion:reduce){#pop.go{animation-duration:1.5s;animation-timing-function:linear;animation-name:fade}@keyframes fade{0%,100%{opacity:0}15%,80%{opacity:1}}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="頂樓球場"></canvas>
+<div class="ui">
+  <section id="title" class="sheet"><h1 class="big" lang="en" data-t="Wild&#10;Shot">Wild&#10;Shot</h1><p><span id="rule">一人出招，一人照著投進。沒進就一塊一塊變成動物，先變完的輸。</span><span id="turn">手機轉直，畫面比較大。</span></p>
+    <div class="pick"><button data-p="dad"><canvas width="252" height="252"></canvas>爸爸<small>輪流玩</small></button><button data-p="mom"><canvas width="252" height="252"></canvas>媽媽<small>輪流玩</small></button><button data-p="gran"><canvas width="252" height="252"></canvas>阿嬤<small>自己挑戰</small></button></div>
+    <button id="roof"></button></section>
+  <section id="zoo" class="sheet" hidden aria-label="選動物"><p>沒進，要變成什麼？</p>
+    <div class="zoo"><div class="tabs"><button id="z0"></button><button id="z1"></button></div><div id="zg"></div></div>
+    <div class="row"><button class="go2" id="back">返回</button><button class="go2 y" id="play">開始</button></div></section>
+  <section id="game" hidden>
+    <div id="hud"><div class="pl" id="p0"><span></span></div><div id="say" role="status" aria-live="polite"></div><div class="pl" id="p1"><span></span></div></div>
+    <button id="exit" aria-label="離開這一場"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button id="snd" aria-label="聲音" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <div id="pad"><button id="L" aria-label="往左走"><svg viewBox="0 0 24 24"><path d="M16 4L6 12l10 8z" fill="currentColor"/></svg></button><div id="tip"></div><button id="Rt" aria-label="往右走"><svg viewBox="0 0 24 24"><path d="M8 4l10 8-10 8z" fill="currentColor"/></svg></button></div>
+  </section>
+  <section id="end" class="sheet" hidden><h1 class="big" id="eT"></h1><p id="eP"></p><div class="row"><button class="go2" id="home">換人換動物</button><button class="go2 y" id="again">再來一場</button></div></section>
+  <div id="pop" class="big" aria-hidden="true"></div>
+</div>
+<script src="physics.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

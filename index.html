@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>看得到進度的籃球課</title>
+<meta name="description" content="下課後用 LINE 告訴你：今天練了什麼、教練課堂的叮囑、下次先練什麼。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="每堂籃球課後，你都會知道孩子練到哪裡"><meta property="og:description" content="下課後用 LINE 告訴你：今天練了什麼、教練課堂的叮囑、下次先練什麼。">
+<meta property="og:url" content="https://itscharlie105-dotcom.github.io/basketball/"><meta property="og:image" content="https://itscharlie105-dotcom.github.io/basketball/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191410);--ink:light-dark(#211a14,#f6ecdf);--soft:light-dark(#5f5245,#c9b8a4);--line:light-dark(#d9cdbd,#4b3e32);--floor:light-dark(#ecbd7c,#6d4522);--board:light-dark(#dda962,#5e3a1b);--key:light-dark(#17605c,#0f4643);--mark:light-dark(#fff,#f3dfc3);--go:light-dark(#c2410c,#f08a4b);--goi:light-dark(#fff,#22130a);--msg:light-dark(#fff,#241c16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;word-break:auto-phrase}
+.in{max-width:1000px;margin:auto;padding:0 max(18px,4vw)}
+section{padding:clamp(40px,7vw,76px) 0}
+h1{font-size:clamp(36px,9vw,60px);line-height:1.18;font-weight:800}
+h2{font-size:clamp(27px,6vw,40px);line-height:1.25;font-weight:800;margin-bottom:14px}h3{font-size:20px;line-height:1.4}
+.lead{max-width:34em}
+#hero{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--floor) 0 52px,var(--board) 52px 53px);padding:clamp(30px,6vw,64px) 0}
+#hero svg{position:absolute;right:0;bottom:0;width:100%;height:56%}
+#hero .in{position:relative;display:grid;gap:34px}
+@media(min-width:800px){#hero .in{grid-template-columns:1fr 1fr;align-items:center;min-height:500px}#hero svg{width:56%;height:100%}}
+#hero h1,#hero .lead{color:light-dark(#211a14,#fff)}#hero .lead{margin-top:14px;font-weight:600}
+.msg{background:var(--msg);border-radius:6px 24px 24px 24px;padding:18px 20px;box-shadow:0 6px 0 #0002;font-size:18px}
+.msg p+p{margin-top:8px}.msg b{display:block;font-size:15px;color:light-dark(#17605c,#7cc9c2)}
+#court2{background:var(--key);color:#fff}
+ol{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+@media(min-width:800px){ol{grid-template-columns:repeat(3,1fr)}}
+ol li{border:3px solid #fff;border-radius:18px;padding:18px}
+ol p{margin-top:8px}ol .nx{margin-top:14px;background:#fff;color:#211a14;border-radius:12px;padding:8px 12px;font-weight:700}
+.two{display:grid;gap:26px;margin-top:22px}@media(min-width:700px){.two{grid-template-columns:1fr 1fr;gap:44px}}
+.two div{border-top:4px solid var(--key);padding-top:12px}.two p{margin-top:4px;color:var(--soft)}
+#askS{background:repeating-linear-gradient(90deg,var(--floor) 0 52px,var(--board) 52px 53px);color:light-dark(#211a14,#fff)}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+.chip{min-height:46px;border:2px solid transparent;border-radius:23px;background:var(--msg);color:var(--ink);padding:4px 16px;font-weight:600}.chip[aria-pressed=true]{background:var(--key);color:#fff;border-color:#fff}
+#ol{display:block;font-weight:700;margin:22px 0 8px}
+#out{display:block;width:100%;min-height:170px;border:2px solid var(--key);font:inherit;font-size:18px;color:var(--ink);resize:vertical}
+#copy{margin-top:18px;min-height:54px;border:0;border-radius:27px;background:var(--go);color:var(--goi);font-weight:800;padding:8px 30px}
+#ok{min-height:30px;margin-top:10px;font-weight:700}
+#play{background:var(--key);color:#fff}#play a{display:inline-flex;align-items:center;min-height:54px;margin-top:20px;padding:8px 30px;border-radius:27px;background:#fff;color:#211a14;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<section id="hero"><svg viewBox="0 0 560 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="none" stroke="var(--mark)" stroke-width="6"><path d="M190 520V270H370V520Z" fill="var(--key)"/><path d="M220 270a60 60 0 0 1 120 0"/><path d="M20 520V430C50 90 510 90 540 430V520"/></svg>
+<div class="in"><div><h1>每堂籃球課後，<br>你都會知道<br>孩子練到哪裡</h1><p class="lead">下課後，我會用 LINE 告訴你：今天練了什麼、孩子做到什麼程度、下次先練什麼。</p></div>
+<div><div class="msg"><p><b>今天練了</b>運球基本功、上籃終結能力</p><p><b>教練課堂的叮囑</b>左手運球能順暢發力不掉球，但運球力道加速會開始低頭看球。</p><p><b>下次先練</b>左手運球，邊走邊抬頭</p></div></div></div></section>
+<section id="court2"><div class="in"><h2>這堂說好要練的，下一堂就先練</h2><p class="lead">上課前，我會先看孩子上次的紀錄，如果孩子或家長在上課前有疑問，都可以直接在 LINE 回覆我。</p>
+<ol><li><h3>第一堂</h3><p>左手運球能順暢發力不掉球，但運球力道加速會開始低頭看球。</p><p class="nx">下次先練：左手運球，邊走邊抬頭</p></li><li><h3>第二堂</h3><p>邊走邊運球能抬頭 4 步，轉彎時還是會看球。</p><p class="nx">下次先練：左手運球繞過角錐</p></li><li><h3>第三堂</h3><p>繞角錐還不穩，5 個掉了 2 次球。這項還要再練。</p><p class="nx">下次先練：放慢速度，再繞一次</p></li></ol><p style="margin-top:14px;font-size:15px">以上是示範內容。每個孩子的進度不同。</p></div></section>
+<section><div class="in"><h2>我為什麼這樣教</h2><p class="lead">讓孩子也能隨時知道自己的每一堂課的成長與紀錄。</p>
+<div class="two"><div><h3>說看到的動作</h3><p>寫孩子做到幾下、卡在哪裡，不用標籤評論孩子的個性。</p></div><div><h3>孩子也能說想練什麼</h3><p>上課時，孩子可以說出今天想練的項目。</p></div><div><h3>記不記錄，由你決定</h3><p>你和孩子同意後才開始記錄。不同意，也可以照常上課。</p></div><div><h3>照片和影片另外同意</h3><p>沒有你的同意，我不會保存孩子的影像。紀錄只寫代號，不寫姓名。</p></div></div></div></section>
+<section id="play"><div class="in"><h2>和孩子玩一場 Wild Shot</h2><p class="lead">兩個人輪流出招投籃，沒投進就會一塊一塊變成自己選的動物。</p><a href="game/">開始玩</a></div></section>
+<section id="askS"><div class="in"><h2>想了解上課時間和費用？</h2><p class="lead">點選按鈕，也可以直接在訊息框裡打字。寫好後複製，到臉書私訊我。</p>
+<fieldset><legend>孩子的年級</legend><div class="chips" id="g"></div></fieldset><fieldset><legend>想先加強什麼（可多選）</legend><div class="chips" id="w"></div></fieldset>
+<label for="out" id="ol">你的訊息</label><textarea class="msg" id="out" rows="6"></textarea><button id="copy">複製詢問訊息</button><p id="ok" role="status"></p></div></section>
+<script>
+{const $=i=>document.getElementById(i),G=['學齡前','國小低年級','國小中年級','國小高年級','國中','高中以上'],W=['剛開始學','運球','投籃','上籃','傳球','防守','體能'];let g='',w=[];
+const O=$('out'),START='您好，我想詢問籃球課的時間、地點和費用。';
+/* 按鈕只改自己那一行，不動使用者打的字 */
+const line=(k,v)=>{const l=O.value.split('\n'),i=l.findIndex(x=>x.startsWith(k));if(i<0){if(v)O.value=O.value.replace(/\s+$/,'')+(O.value.trim()?'\n':'')+k+v}else{v?l[i]=k+v:l.splice(i,1);O.value=l.join('\n')}};
+const marks=()=>{$('g').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===g));$('w').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',w.includes(b.textContent)))};
+const draw=()=>{marks();line('孩子：',g);line('想先加強：',w.join('、'));$('ok').textContent=''};
+const mk=a=>a.map(x=>`<button type="button" class="chip">${x}</button>`).join('');$('g').innerHTML=mk(G);$('w').innerHTML=mk(W);
+$('g').onclick=e=>{const b=e.target.closest('button');if(b){g=g===b.textContent?'':b.textContent;draw()}};$('w').onclick=e=>{const b=e.target.closest('button');if(b){const t=b.textContent;w=W.filter(x=>x===t?!w.includes(x):w.includes(x));draw()}};
+$('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(O.value);ok=true}catch(_){const a=document.createElement('textarea');a.value=O.value;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}$('ok').textContent=ok?'已複製，到臉書私訊貼上就可以。':'這個瀏覽器不能自動複製，請長按訊息框，全選後複製。'};O.oninput=()=>$('ok').textContent='';O.value=START;marks();}
+</script>
+</body>
+</html>
