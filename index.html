@@ -6,67 +6,117 @@
 <meta name="description" content="下課後用 LINE 告訴你：今天練了什麼、教練課堂的叮囑、下次先練什麼。">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="每堂籃球課後，你都會知道孩子練到哪裡"><meta property="og:description" content="下課後用 LINE 告訴你：今天練了什麼、教練課堂的叮囑、下次先練什麼。">
-<meta property="og:url" content="https://itscharlie105-dotcom.github.io/basketball/"><meta property="og:image" content="https://itscharlie105-dotcom.github.io/basketball/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:url" content="https://itscharlie105-dotcom.github.io/basketball/"><meta property="og:image" content="https://itscharlie105-dotcom.github.io/basketball/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#191410);--ink:light-dark(#211a14,#f6ecdf);--soft:light-dark(#5f5245,#c9b8a4);--line:light-dark(#d9cdbd,#4b3e32);--floor:light-dark(#ecbd7c,#6d4522);--board:light-dark(#dda962,#5e3a1b);--key:light-dark(#17605c,#0f4643);--mark:light-dark(#fff,#f3dfc3);--go:light-dark(#c2410c,#f08a4b);--goi:light-dark(#fff,#22130a);--msg:light-dark(#fff,#241c16)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;word-break:auto-phrase}
-.in{max-width:1000px;margin:auto;padding:0 max(18px,4vw)}
-section{padding:clamp(40px,7vw,76px) 0}
-h1{font-size:clamp(36px,9vw,60px);line-height:1.18;font-weight:800}
-h2{font-size:clamp(27px,6vw,40px);line-height:1.25;font-weight:800;margin-bottom:14px}h3{font-size:20px;line-height:1.4}
-.lead{max-width:34em}
-#hero{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--floor) 0 52px,var(--board) 52px 53px);padding:clamp(30px,6vw,64px) 0}
-#hero svg{position:absolute;right:0;bottom:0;width:100%;height:56%}
-#hero .in{position:relative;display:grid;gap:22px}
-@media(min-width:800px){#hero .in{grid-template-columns:1fr 1fr;align-items:center;min-height:500px}#hero svg{width:56%;height:100%}}
-#hero h1,#hero .lead{color:light-dark(#211a14,#fff)}#hero .lead{margin-top:14px;font-weight:600}
-.from{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.from img{width:56px;height:56px;border-radius:50%;border:3px solid var(--mark);object-fit:cover;flex:none}
-.from span{background:var(--key);color:#fff;font-weight:700;font-size:16px;line-height:1.5;padding:2px 10px;border-radius:4px}
-@media(min-width:800px){#hero .in{gap:34px}.from img{width:72px;height:72px}}
-.msg{background:var(--msg);border-radius:6px 24px 24px 24px;padding:18px 20px;box-shadow:0 6px 0 #0002;font-size:18px}
-.msg p+p{margin-top:8px}.msg b{display:block;font-size:15px;color:light-dark(#17605c,#7cc9c2)}
-#court2{background:var(--key);color:#fff}
-ol{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
-@media(min-width:800px){ol{grid-template-columns:repeat(3,1fr)}}
-ol li{border:3px solid #fff;border-radius:18px;padding:18px}
-ol p{margin-top:8px}ol .nx{margin-top:14px;background:#fff;color:#211a14;border-radius:12px;padding:8px 12px;font-weight:700}
-.two{display:grid;gap:26px;margin-top:22px}@media(min-width:700px){.two{grid-template-columns:1fr 1fr;gap:44px}}
-.two div{border-top:4px solid var(--key);padding-top:12px}.two p{margin-top:4px;color:var(--soft)}
-#why{padding-top:0}
-#why .in{display:grid}
-#why h2{grid-area:1/1;z-index:1;align-self:start;margin:22px 0 0;max-width:62%;color:#fff}
-#why .coach{grid-area:1/1;display:block;width:100vw;max-width:none;height:auto;aspect-ratio:690/480;object-fit:cover;margin-inline:calc(50% - 50vw);border-top:6px solid var(--mark)}
-#why .body{grid-area:2/1;padding-top:22px}
-@media(min-width:700px){#why .in{grid-template-columns:1fr 44%;grid-template-rows:auto 1fr;column-gap:44px}#why h2{margin:clamp(40px,7vw,76px) 0 14px;max-width:none;color:var(--ink)}#why .body{padding-top:0}#why .coach{grid-area:1/2/3/3;align-self:start;width:100%;margin:0;border-top:0;aspect-ratio:15/16;object-position:100% 50%}#why .two{grid-template-columns:1fr;gap:26px}}
-#askS{background:repeating-linear-gradient(90deg,var(--floor) 0 52px,var(--board) 52px 53px);color:light-dark(#211a14,#fff)}
-fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--key);outline-offset:3px}
-.chip{min-height:46px;border:2px solid transparent;border-radius:23px;background:var(--msg);color:var(--ink);padding:4px 16px;font-weight:600}.chip[aria-pressed=true]{background:var(--key);color:#fff;border-color:#fff}
-#ol{display:block;font-weight:700;margin:22px 0 8px}
-#out{display:block;width:100%;min-height:170px;border:2px solid var(--key);font:inherit;font-size:18px;color:var(--ink);resize:vertical}
-#copy{margin-top:18px;min-height:54px;border:0;border-radius:27px;background:var(--go);color:var(--goi);font-weight:800;padding:8px 30px}
-#ok{min-height:30px;margin-top:10px;font-weight:700}
-#play{background:var(--key);color:#fff}#play a{display:inline-flex;align-items:center;min-height:54px;margin-top:20px;padding:8px 30px;border-radius:27px;background:#fff;color:#211a14;font-weight:800;text-decoration:none}
+/* 顏色取自照片：黑色教練衫、體育館綠牆、看台黃 */
+:root{color-scheme:light;--ink:#0E1411;--green:#1B4634;--yel:#E2C23B;--wall:#E3E8E0;--chalk:#F4F6F1;
+--d:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--b:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--g:clamp(20px,5.4vw,72px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--chalk);font:400 17px/1.75 var(--b);overflow-wrap:break-word}
+h1,h2,h3,p,ol,dl,dd,dt,fieldset{margin:0;padding:0;border:0}img{display:block}
+h1,h2{font-family:var(--d);font-weight:900;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(35px,5vw,68px)}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:6px 28px;border:0;background:var(--yel);color:var(--ink);font:700 18px/1.3 var(--b);text-decoration:none;cursor:pointer}
+.btn:hover{background:#F0D45A}.btn:active{transform:translateY(1px)}
+
+/* 1 首屏：他正在場邊看球 */
+#hero{position:relative;overflow:hidden}
+#hero .ph{width:100%;height:min(112vw,62svh);object-fit:cover;object-position:62% 0}
+#hero .t{position:relative;margin-top:-104px;padding:0 var(--g) 40px}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent min(66vw,34svh),var(--ink) min(110vw,61svh));z-index:0}
+#hero .t{z-index:1}
+h1{font-size:clamp(38px,12.4vw,64px);text-shadow:0 2px 24px #0E1411aa}
+#hero p{margin:18px 0 26px;max-width:27em}
+
+/* 2 下課後收到的訊息：整面看台黃 */
+#msg{background:var(--yel);color:var(--ink);padding:56px var(--g) 64px}
+#msg dl{display:grid;gap:30px}
+#msg dt{font-weight:700;font-size:16px;margin-bottom:2px}
+#msg dd{font-family:var(--d);font-weight:900;letter-spacing:-.01em;font-size:clamp(25px,7vw,46px);line-height:1.38}
+#msg .who{font-weight:700;margin-bottom:28px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+
+/* 3 三堂課：戰術板的運球線（波浪線）把每一堂接起來 */
+#plan{background:var(--green)}
+#plan .ph{width:100%;height:118vw;max-height:620px;object-fit:cover;object-position:50% 0;filter:brightness(1.2)}
+#plan .t{padding:44px var(--g) 68px}
+#plan .lead{margin-top:18px;max-width:29em}
+#plan ol{list-style:none;margin-top:44px}
+#plan li{position:relative;padding:0 0 40px 52px}
+#plan li::before{content:"";position:absolute;left:0;top:3px;width:24px;height:24px;border:4px solid var(--chalk);border-radius:50%}
+#plan li:not(:last-of-type)::after{content:"";position:absolute;left:2px;top:33px;bottom:4px;width:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28'%3E%3Cpath d='M10 0C22 7 22 7 10 14S-2 21 10 28' fill='none' stroke='%23E2C23B' stroke-width='3.5'/%3E%3C/svg%3E") repeat-y}
+#plan h3{font-size:18px;line-height:1.7}
+#plan .nx{margin-top:10px;font-family:var(--d);color:var(--yel);font-weight:900;font-size:clamp(23px,6.2vw,32px);line-height:1.35}
+#plan .nx small{display:block;font:700 15px/1.6 var(--b)}
+#plan .note{font-size:15px}
+
+/* 4 為什麼這樣教 */
+#why{background:var(--wall);color:var(--ink)}
+#why .ph{width:100%;height:96vw;max-height:640px;object-fit:cover;object-position:50% 0}
+#why .t{padding:44px var(--g) 64px}
+#why .lead{margin-top:16px;font-size:20px;font-weight:500;line-height:1.65}
+#why dl{margin-top:36px;display:grid;gap:26px}
+#why dt{font-weight:700;font-size:20px;line-height:1.5}#why dd{margin-top:2px;max-width:30em}
+
+/* 5 詢問 */
+#ask{background:var(--ink)}
+#ask .ph{width:100%;height:78vw;max-height:560px;object-fit:cover;object-position:0 0;filter:brightness(1.2)}
+#ask .t{padding:40px var(--g) 72px}
+#ask .lead{margin-top:14px;max-width:29em}
+fieldset{margin-top:28px}legend,#ol{font-weight:700;padding:0;margin-bottom:12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:6px 18px;border:2px solid #7F8E86;background:none;color:var(--chalk);font:500 17px/1.4 var(--b);cursor:pointer}
+.chip:hover{border-color:var(--chalk)}.chip[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--ink);font-weight:700}
+#ol{margin-top:32px}
+#out{display:block;width:100%;min-height:176px;padding:16px 18px;border:0;border-radius:0;background:var(--chalk);color:var(--ink);font:400 18px/1.7 var(--b);resize:vertical;margin-bottom:16px}
+#ok{min-height:1.75em;margin-top:12px}
+
+/* 6 小遊戲 */
+#play{background:var(--green);padding:44px var(--g) calc(52px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between}
+#play h2{font-size:clamp(28px,3.2vw,42px)}#play p{margin-top:8px;max-width:28em}
+#play .btn{background:var(--chalk)}
+
+@media(min-width:800px){
+ body{font-size:18px}
+ #hero{min-height:min(94svh,66vw);display:flex;align-items:flex-end}
+ #hero .ph{position:absolute;inset:0;height:100%;object-position:50% 18%}
+ #hero::after{background:linear-gradient(75deg,#0E1411f2 12%,#0E141180 34%,transparent 52%)}
+ #hero .t{margin:0;padding-bottom:clamp(40px,6vw,88px)}
+ h1{font-size:clamp(42px,5.3vw,100px)}
+ #msg{padding-block:88px}
+ #msg dl{grid-template-columns:1fr 1.5fr 1fr;gap:clamp(28px,4vw,64px)}#msg dd{font-size:clamp(24px,2.5vw,42px)}
+ #plan,#why,#ask{display:grid;align-items:start}
+ #plan{grid-template-columns:46% 1fr}#why{grid-template-columns:1fr 50%}#ask{grid-template-columns:42% 1fr}
+ #plan .ph,#ask .ph{position:sticky;top:0;height:100svh;max-height:none}
+ #why .ph{order:2;height:100%;max-height:none;min-height:640px}
+ #plan .t,#why .t,#ask .t{padding:clamp(56px,7vw,112px) var(--g)}
+ #plan h2,#why h2,#ask h2{font-size:clamp(36px,3.8vw,62px)}
+ #plan .nx{font-size:clamp(24px,2.2vw,34px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<section id="hero"><svg viewBox="0 0 560 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="none" stroke="var(--mark)" stroke-width="6"><path d="M190 520V270H370V520Z" fill="var(--key)"/><path d="M220 270a60 60 0 0 1 120 0"/><path d="M20 520V430C50 90 510 90 540 430V520"/></svg>
-<div class="in"><div><h1>每堂籃球課後，<br>你都會知道<br>孩子練到哪裡</h1><p class="lead">下課後，我會用 LINE 告訴你：今天練了什麼、孩子做到什麼程度、下次先練什麼。</p></div>
-<div><div class="from"><img src="coach-face.jpg" width="56" height="56" alt=""><span>Charlie 教練</span></div><div class="msg"><p><b>今天練了</b>運球基本功、上籃終結能力</p><p><b>教練課堂的叮囑</b>左手運球能順暢發力不掉球，但運球力道加速會開始低頭看球。</p><p><b>下次先練</b>左手運球，邊走邊抬頭</p></div></div></div></section>
-<section id="court2"><div class="in"><h2>這堂說好要練的，下一堂就先練</h2><p class="lead">上課前，我會先看孩子上次的紀錄，如果孩子或家長在上課前有疑問，都可以直接在 LINE 回覆我。</p>
-<ol><li><h3>第一堂</h3><p>左手運球能順暢發力不掉球，但運球力道加速會開始低頭看球。</p><p class="nx">下次先練：左手運球，邊走邊抬頭</p></li><li><h3>第二堂</h3><p>邊走邊運球能抬頭 4 步，轉彎時還是會看球。</p><p class="nx">下次先練：左手運球繞過角錐</p></li><li><h3>第三堂</h3><p>繞角錐還不穩，5 個掉了 2 次球。這項還要再練。</p><p class="nx">下次先練：放慢速度，再繞一次</p></li></ol><p style="margin-top:14px;font-size:15px">以上是示範內容。每個孩子的進度不同。</p></div></section>
-<section id="why"><div class="in"><h2>我為什麼這樣教</h2><img class="coach" src="coach-court.jpg" width="690" height="480" loading="lazy" alt="Charlie 教練專心看著場上"><div class="body"><p class="lead">讓孩子也能隨時知道自己的每一堂課的成長與紀錄。</p>
-<div class="two"><div><h3>說看到的動作</h3><p>寫孩子做到幾下、卡在哪裡，不用標籤評論孩子的個性。</p></div><div><h3>孩子也能說想練什麼</h3><p>上課時，孩子可以說出今天想練的項目。</p></div><div><h3>記不記錄，由你決定</h3><p>你和孩子同意後才開始記錄。不同意，也可以照常上課。</p></div><div><h3>照片和影片另外同意</h3><p>沒有你的同意，我不會保存孩子的影像。紀錄只寫代號，不寫姓名。</p></div></div></div></div></section>
-<section id="play"><div class="in"><h2>和孩子玩一場 Wild Shot</h2><p class="lead">兩個人輪流出招投籃，沒投進就會一塊一塊變成自己選的動物。</p><a href="game/">開始玩</a></div></section>
-<section id="askS"><div class="in"><h2>想了解上課時間和費用？</h2><p class="lead">點選按鈕，也可以直接在訊息框裡打字。寫好後複製，到臉書私訊我。</p>
+<header id="hero"><img class="ph" src="watch.jpg" width="1566" height="1044" fetchpriority="high" alt="Charlie 教練坐在場邊，拿著戰術板看球">
+<div class="t"><h1>每堂籃球課後，<br>你都會知道<br>孩子練到哪裡</h1><p>下課後，我會用 LINE 告訴你：今天練了什麼、孩子做到什麼程度、下次先練什麼。</p><a class="btn" href="#ask">詢問上課時間和費用</a></div></header>
+<main>
+<section id="msg" aria-label="下課後的訊息"><p class="who">Charlie 教練</p><dl><div><dt>今天練了</dt><dd>運球基本功、<br>上籃終結能力</dd></div><div><dt>教練課堂的叮囑</dt><dd>左手運球能順暢發力不掉球，但運球力道加速會開始低頭看球。</dd></div><div><dt>下次先練</dt><dd>左手運球，<br>邊走邊抬頭</dd></div></dl></section>
+<section id="plan"><img class="ph" src="teach.jpg" width="748" height="1044" loading="lazy" alt="Charlie 教練用手勢講解">
+<div class="t"><h2>這堂說好要練的，<br>下一堂就先練</h2><p class="lead">上課前，我會先看孩子上次的紀錄，如果孩子或家長在上課前有疑問，都可以直接在 LINE 回覆我。</p>
+<ol><li><h3>第一堂</h3><p>左手運球能順暢發力不掉球，但運球力道加速會開始低頭看球。</p><p class="nx"><small>下次先練</small>左手運球，邊走邊抬頭</p></li><li><h3>第二堂</h3><p>邊走邊運球能抬頭 4 步，轉彎時還是會看球。</p><p class="nx"><small>下次先練</small>左手運球繞過角錐</p></li><li><h3>第三堂</h3><p>繞角錐還不穩，5 個掉了 2 次球。這項還要再練。</p><p class="nx"><small>下次先練</small>放慢速度，再繞一次</p></li></ol><p class="note">以上是示範內容。每個孩子的進度不同。</p></div></section>
+<section id="why"><img class="ph" src="stand.jpg" width="1085" height="1044" loading="lazy" alt="Charlie 教練站在籃球場上">
+<div class="t"><h2>我為什麼這樣教</h2><p class="lead">讓孩子也能隨時知道自己的每一堂課的成長與紀錄。</p>
+<dl><div><dt>說看到的動作</dt><dd>寫孩子做到幾下、卡在哪裡，不用標籤評論孩子的個性。</dd></div><div><dt>孩子也能說想練什麼</dt><dd>上課時，孩子可以說出今天想練的項目。</dd></div><div><dt>記不記錄，由你決定</dt><dd>你和孩子同意後才開始記錄。不同意，也可以照常上課。</dd></div><div><dt>照片和影片另外同意</dt><dd>沒有你的同意，我不會保存孩子的影像。紀錄只寫代號，不寫姓名。</dd></div></dl></div></section>
+<section id="ask"><img class="ph" src="point.jpg" width="680" height="560" loading="lazy" alt="Charlie 教練指向鏡頭">
+<div class="t"><h2>想了解<br>上課時間和費用？</h2><p class="lead">點選按鈕，也可以直接在訊息框裡打字。寫好後複製，到臉書私訊我。</p>
 <fieldset><legend>孩子的年級</legend><div class="chips" id="g"></div></fieldset><fieldset><legend>想先加強什麼（可多選）</legend><div class="chips" id="w"></div></fieldset>
-<label for="out" id="ol">你的訊息（可手動輸入）</label><textarea class="msg" id="out" rows="6"></textarea><button id="copy">複製詢問訊息</button><p id="ok" role="status"></p></div></section>
+<label for="out" id="ol">你的訊息（可手動輸入）</label><textarea id="out" rows="6"></textarea><button class="btn" id="copy">複製詢問訊息</button><p id="ok" role="status"></p></div></section>
+<section id="play"><div><h2>和孩子玩一場 Wild Shot</h2><p>兩個人輪流出招投籃，沒投進就會一塊一塊變成自己選的動物。</p></div><a class="btn" href="game/">開始玩</a></section>
+</main>
 <script>
 {const $=i=>document.getElementById(i),G=['學齡前','國小低年級','國小中年級','國小高年級','國中','高中以上'],W=['剛開始學','運球','投籃','上籃','傳球','防守','體能'];let g='',w=[];
 const O=$('out'),START='您好，我想詢問籃球課的時間、地點和費用。';
