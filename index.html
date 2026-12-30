@@ -63,8 +63,10 @@ h1{font-size:clamp(38px,12.4vw,64px);text-shadow:0 2px 24px #0E1411aa}
 #why dt{font-weight:700;font-size:20px;line-height:1.5}#why dd{margin-top:2px;max-width:30em}
 
 /* 5 詢問 */
-#ask{background:var(--ink)}
-#ask .ph{width:100%;height:78vw;max-height:560px;object-fit:cover;object-position:0 0;filter:brightness(1.2)}
+#ask{background:var(--ink);display:flow-root}
+/* 相框：白色相紙邊，外圈一條看台黃細線 */
+#ask .fr{width:min(66vw,300px);margin:56px 0 0 calc(var(--g) + 11px);border:10px solid var(--chalk);outline:3px solid var(--yel);outline-offset:8px}
+#ask .ph{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:6% 0;filter:brightness(1.2)}
 #ask .t{padding:40px var(--g) 72px}
 #ask .lead{margin-top:14px;max-width:29em}
 fieldset{margin-top:28px}legend,#ol{font-weight:700;padding:0;margin-bottom:12px;display:block}
@@ -91,7 +93,8 @@ fieldset{margin-top:28px}legend,#ol{font-weight:700;padding:0;margin-bottom:12px
  #msg dl{grid-template-columns:1fr 1.5fr 1fr;gap:clamp(28px,4vw,64px)}#msg dd{font-size:clamp(24px,2.5vw,42px)}
  #plan,#why,#ask{display:grid;align-items:start}
  #plan{grid-template-columns:46% 1fr}#why{grid-template-columns:1fr 50%}#ask{grid-template-columns:42% 1fr}
- #plan .ph,#ask .ph{position:sticky;top:0;height:100svh;max-height:none}
+ #ask .fr{position:sticky;top:clamp(56px,7vw,112px);width:min(68%,400px);margin:clamp(66px,calc(7vw + 10px),122px) auto clamp(56px,7vw,112px)}
+ #plan .ph{position:sticky;top:0;height:100svh;max-height:none}
  #why .ph{order:2;height:100%;max-height:none;min-height:640px}
  #plan .t,#why .t,#ask .t{padding:clamp(56px,7vw,112px) var(--g)}
  #plan h2,#why h2,#ask h2{font-size:clamp(36px,3.8vw,62px)}
@@ -111,7 +114,7 @@ fieldset{margin-top:28px}legend,#ol{font-weight:700;padding:0;margin-bottom:12px
 <section id="why"><img class="ph" src="stand.jpg" width="1085" height="1044" loading="lazy" alt="Charlie 教練站在籃球場上">
 <div class="t"><h2>我為什麼這樣教</h2><p class="lead">讓孩子也能隨時知道自己的每一堂課的成長與紀錄。</p>
 <dl><div><dt>說看到的動作</dt><dd>寫孩子做到幾下、卡在哪裡，不用標籤評論孩子的個性。</dd></div><div><dt>孩子也能說想練什麼</dt><dd>上課時，孩子可以說出今天想練的項目。</dd></div><div><dt>記不記錄，由你決定</dt><dd>你和孩子同意後才開始記錄。不同意，也可以照常上課。</dd></div><div><dt>照片和影片另外同意</dt><dd>沒有你的同意，我不會保存孩子的影像。紀錄只寫代號，不寫姓名。</dd></div></dl></div></section>
-<section id="ask"><img class="ph" src="point.jpg" width="680" height="560" loading="lazy" alt="Charlie 教練指向鏡頭">
+<section id="ask"><div class="fr"><img class="ph" src="point.jpg" width="680" height="560" loading="lazy" alt="Charlie 教練指向鏡頭"></div>
 <div class="t"><h2>想了解<br>上課時間和費用？</h2><p class="lead">點選按鈕，也可以直接在訊息框裡打字。寫好後複製，到臉書私訊我。</p>
 <fieldset><legend>孩子的年級</legend><div class="chips" id="g"></div></fieldset><fieldset><legend>想先加強什麼（可多選）</legend><div class="chips" id="w"></div></fieldset>
 <label for="out" id="ol">你的訊息（可手動輸入）</label><textarea id="out" rows="6"></textarea><button class="btn" id="copy">複製詢問訊息</button><p id="ok" role="status"></p></div></section>
